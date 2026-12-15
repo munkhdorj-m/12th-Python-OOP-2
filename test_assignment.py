@@ -3,142 +3,114 @@ import pytest
 import assignment
 
 
-def test1_pet_attributes():
-    p = assignment.Pet("Rex", "dog", 3)
-    assert p.Name == "Rex"
-    assert p.Animal == "dog"
-    assert p.Age == 3
+def private_names(obj):
+    return sorted(vars(obj).keys())
 
 
-def test1_two_pets():
-    first = assignment.Pet("Rex", "dog", 3)
-    second = assignment.Pet("Tom", "cat", 5)
-    assert first.Name == "Rex"
-    assert second.Name == "Tom"
-    assert first.Age == 3
-    assert second.Age == 5
+def test1_player_getters():
+    p = assignment.Player("Anu")
+    assert p.GetName() == "Anu"
+    assert p.GetScore() == 0
 
 
-def test2_rectangle_attributes():
-    r = assignment.Rectangle(4, 3)
-    assert r.Width == 4
-    assert r.Height == 3
+def test1_add_points():
+    p = assignment.Player("Anu")
+    p.AddPoints(10)
+    p.AddPoints(5)
+    assert p.GetScore() == 15
+    other = assignment.Player("Bat")
+    assert other.GetScore() == 0
 
 
-def test2_area():
-    assert assignment.Rectangle(4, 3).Area() == 12
-    assert assignment.Rectangle(10, 1).Area() == 10
-    assert assignment.Rectangle(5, 5).Area() == 25
+def test1_attributes_are_private():
+    p = assignment.Player("Anu")
+    assert private_names(p) == ["_Player__Name", "_Player__Score"]
 
 
-def test2_perimeter():
-    assert assignment.Rectangle(4, 3).Perimeter() == 14
-    assert assignment.Rectangle(10, 1).Perimeter() == 22
-    assert assignment.Rectangle(5, 5).Perimeter() == 20
+def test2_product_getters():
+    p = assignment.Product("Pen", 1.5, 40)
+    assert p.GetName() == "Pen"
+    assert p.GetPrice() == 1.5
+    assert p.GetStock() == 40
+    assert private_names(p) == ["_Product__Name", "_Product__Price", "_Product__Stock"]
 
 
-def test3_counter_starts_at_zero():
-    c = assignment.Counter()
-    assert c.Count == 0
+def test2_set_price():
+    p = assignment.Product("Pen", 1.5, 40)
+    assert p.SetPrice(2.25) == True
+    assert p.GetPrice() == 2.25
+    assert p.SetPrice(0) == False
+    assert p.SetPrice(-3) == False
+    assert p.GetPrice() == 2.25
 
 
-def test3_increase():
-    c = assignment.Counter()
-    c.Increase()
-    c.Increase()
-    c.Increase()
-    assert c.Count == 3
+def test2_set_stock():
+    p = assignment.Product("Pen", 1.5, 40)
+    assert p.SetStock(0) == True
+    assert p.GetStock() == 0
+    assert p.SetStock(25) == True
+    assert p.SetStock(-1) == False
+    assert p.GetStock() == 25
 
 
-def test3_decrease_and_reset():
-    c = assignment.Counter()
-    c.Increase()
-    c.Increase()
-    c.Decrease()
-    assert c.Count == 1
-    c.Decrease()
-    c.Decrease()
-    assert c.Count == 0
-    c.Increase()
-    c.Increase()
-    c.Reset()
-    assert c.Count == 0
+def test3_username_and_check():
+    u = assignment.User("anu07", "secret123")
+    assert u.GetUsername() == "anu07"
+    assert u.CheckPassword("secret123") == True
+    assert u.CheckPassword("Secret123") == False
+    assert u.CheckPassword("") == False
 
 
-def test3_counters_are_separate():
-    first = assignment.Counter()
-    second = assignment.Counter()
-    first.Increase()
-    first.Increase()
-    second.Increase()
-    assert first.Count == 2
-    assert second.Count == 1
+def test3_password_is_hidden():
+    u = assignment.User("anu07", "secret123")
+    assert private_names(u) == ["_User__Password", "_User__Username"]
+    assert not hasattr(u, "GetPassword")
 
 
-def test4_student_attributes():
-    s = assignment.Student("Anu", 85)
-    assert s.Name == "Anu"
-    assert s.Score == 85
+def test3_set_password():
+    u = assignment.User("anu07", "secret123")
+    assert u.SetPassword("wrong", "newpass99") == False
+    assert u.SetPassword("secret123", "short") == False
+    assert u.CheckPassword("secret123") == True
+    assert u.SetPassword("secret123", "newpass99") == True
+    assert u.CheckPassword("newpass99") == True
+    assert u.CheckPassword("secret123") == False
+    assert u.SetPassword("newpass99", "12345678") == True
 
 
-def test4_has_passed():
-    assert assignment.Student("Anu", 85).HasPassed() == True
-    assert assignment.Student("Bat", 50).HasPassed() == True
-    assert assignment.Student("Tom", 49).HasPassed() == False
+def test4_new_clock():
+    c = assignment.Clock()
+    assert c.GetTime() == "00:00"
+    assert private_names(c) == ["_Clock__Hours", "_Clock__Minutes"]
 
 
-@pytest.mark.parametrize("score, grade", [
-    [100, "A"],
-    [80, "A"],
-    [79, "B"],
-    [60, "B"],
-    [59, "C"],
-    [40, "C"],
-    [39, "U"],
-    [0, "U"],
-])
-def test4_grade(score, grade):
-    assert assignment.Student("Anu", score).Grade() == grade
+def test4_set_time():
+    c = assignment.Clock()
+    assert c.SetTime(14, 30) == True
+    assert c.GetTime() == "14:30"
+    assert c.SetTime(9, 5) == True
+    assert c.GetTime() == "09:05"
+    assert c.SetTime(23, 59) == True
+    assert c.GetTime() == "23:59"
 
 
-def test4_report():
-    assert assignment.Student("Anu", 85).Report() == "Anu scored 85 (A)"
-    assert assignment.Student("Bat", 42).Report() == "Bat scored 42 (C)"
+def test4_set_time_invalid():
+    c = assignment.Clock()
+    c.SetTime(10, 15)
+    assert c.SetTime(24, 0) == False
+    assert c.SetTime(12, 60) == False
+    assert c.SetTime(-1, 30) == False
+    assert c.SetTime(8, -5) == False
+    assert c.GetTime() == "10:15"
 
 
-def test5_new_account():
-    a = assignment.BankAccount("Anu")
-    assert a.Owner == "Anu"
-    assert a.Balance == 0
-
-
-def test5_deposit():
-    a = assignment.BankAccount("Anu")
-    assert a.Deposit(100) == True
-    assert a.Deposit(50) == True
-    assert a.Balance == 150
-    assert a.Deposit(0) == False
-    assert a.Deposit(-20) == False
-    assert a.Balance == 150
-
-
-def test5_withdraw():
-    a = assignment.BankAccount("Anu")
-    a.Deposit(100)
-    assert a.Withdraw(30) == True
-    assert a.Balance == 70
-    assert a.Withdraw(70) == True
-    assert a.Balance == 0
-    assert a.Withdraw(1) == False
-    assert a.Withdraw(-5) == False
-    assert a.Balance == 0
-
-
-def test5_accounts_are_separate():
-    first = assignment.BankAccount("Anu")
-    second = assignment.BankAccount("Bat")
-    first.Deposit(100)
-    second.Deposit(20)
-    first.Withdraw(10)
-    assert first.Balance == 90
-    assert second.Balance == 20
+def test4_add_minute():
+    c = assignment.Clock()
+    c.AddMinute()
+    assert c.GetTime() == "00:01"
+    c.SetTime(9, 59)
+    c.AddMinute()
+    assert c.GetTime() == "10:00"
+    c.SetTime(23, 59)
+    c.AddMinute()
+    assert c.GetTime() == "00:00"
