@@ -1,6 +1,7 @@
 # OOP 2 – Encapsulation
 
 Read the OOP lecture (sections 4–5: encapsulation, getters and setters) before you start.
+https://drive.google.com/file/d/1Dfu8jYSOsRFwReeNXO6nA0ffTYqtH2BT/view?usp=sharing
 
 - Each exercise is a **separate class**. Write it under its `# Exercise` comment.
 - **All attributes must be private**: `self.__Name`, not `self.Name`. The tests check this.
