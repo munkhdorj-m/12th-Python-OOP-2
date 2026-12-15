@@ -1,32 +1,27 @@
-# You can remove 'pass' if you written code in the method
+# All attributes must be PRIVATE: self.__Name
 # Each exercise is a separate class. Write each class under its comment.
 
 
 # Exercise 1
-class Pet:
-    def __init__(self, pName, pAnimal, pAge):
+class Player:
+    def __init__(self, pName):
+        # Write your code here
         pass
-
 
 # Exercise 2
-class Rectangle:
-    def __init__(self, pWidth, pHeight):
+class Product:
+    def __init__(self, pName, pPrice, pStock):
+        # Write your code here
         pass
-
 
 # Exercise 3
-class Counter:
-    def __init__(self):
+class User:
+    def __init__(self, pUsername, pPassword):
+        # Write your code here
         pass
-
 
 # Exercise 4
-class Student:
-    def __init__(self, pName, pScore):
-        pass
-
-
-# Exercise 5
-class BankAccount:
-    def __init__(self, pOwner):
+class Clock:
+    def __init__(self):
+        # Write your code here
         pass
