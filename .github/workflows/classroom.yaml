@@ -28,178 +28,138 @@ jobs:
       - name: Install pytest
         run: pip install -r requirements.txt
 
-      - name: Ex 1 - Pet attributes
-        id: ex1_pet_attributes
+      - name: Ex 1 - Player getters
+        id: ex1_player_getters
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 1 - Pet attributes
-          command: pytest test_assignment.py::test1_pet_attributes
+          test-name: Ex 1 - Player getters
+          command: pytest test_assignment.py::test1_player_getters
           timeout: 2
           max-score: 1
 
-      - name: Ex 1 - Two pets
-        id: ex1_two_pets
+      - name: Ex 1 - AddPoints
+        id: ex1_add_points
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 1 - Two pets
-          command: pytest test_assignment.py::test1_two_pets
+          test-name: Ex 1 - AddPoints
+          command: pytest test_assignment.py::test1_add_points
           timeout: 2
           max-score: 1
 
-      - name: Ex 2 - Rectangle attributes
-        id: ex2_rectangle_attributes
+      - name: Ex 1 - Attributes are private
+        id: ex1_attributes_are_private
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 2 - Rectangle attributes
-          command: pytest test_assignment.py::test2_rectangle_attributes
+          test-name: Ex 1 - Attributes are private
+          command: pytest test_assignment.py::test1_attributes_are_private
           timeout: 2
           max-score: 1
 
-      - name: Ex 2 - Area
-        id: ex2_area
+      - name: Ex 2 - Product getters
+        id: ex2_product_getters
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 2 - Area
-          command: pytest test_assignment.py::test2_area
+          test-name: Ex 2 - Product getters
+          command: pytest test_assignment.py::test2_product_getters
           timeout: 2
           max-score: 1
 
-      - name: Ex 2 - Perimeter
-        id: ex2_perimeter
+      - name: Ex 2 - SetPrice
+        id: ex2_set_price
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 2 - Perimeter
-          command: pytest test_assignment.py::test2_perimeter
+          test-name: Ex 2 - SetPrice
+          command: pytest test_assignment.py::test2_set_price
           timeout: 2
           max-score: 1
 
-      - name: Ex 3 - Counter starts at 0
-        id: ex3_counter_starts_at_zero
+      - name: Ex 2 - SetStock
+        id: ex2_set_stock
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 3 - Counter starts at 0
-          command: pytest test_assignment.py::test3_counter_starts_at_zero
+          test-name: Ex 2 - SetStock
+          command: pytest test_assignment.py::test2_set_stock
           timeout: 2
           max-score: 1
 
-      - name: Ex 3 - Increase
-        id: ex3_increase
+      - name: Ex 3 - GetUsername and CheckPassword
+        id: ex3_username_and_check
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 3 - Increase
-          command: pytest test_assignment.py::test3_increase
+          test-name: Ex 3 - GetUsername and CheckPassword
+          command: pytest test_assignment.py::test3_username_and_check
           timeout: 2
           max-score: 1
 
-      - name: Ex 3 - Decrease and Reset
-        id: ex3_decrease_and_reset
+      - name: Ex 3 - Password is hidden
+        id: ex3_password_is_hidden
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 3 - Decrease and Reset
-          command: pytest test_assignment.py::test3_decrease_and_reset
+          test-name: Ex 3 - Password is hidden
+          command: pytest test_assignment.py::test3_password_is_hidden
           timeout: 2
           max-score: 1
 
-      - name: Ex 3 - Counters are separate
-        id: ex3_counters_are_separate
+      - name: Ex 3 - SetPassword
+        id: ex3_set_password
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 3 - Counters are separate
-          command: pytest test_assignment.py::test3_counters_are_separate
+          test-name: Ex 3 - SetPassword
+          command: pytest test_assignment.py::test3_set_password
           timeout: 2
           max-score: 1
 
-      - name: Ex 4 - Student attributes
-        id: ex4_student_attributes
+      - name: Ex 4 - New clock
+        id: ex4_new_clock
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 4 - Student attributes
-          command: pytest test_assignment.py::test4_student_attributes
+          test-name: Ex 4 - New clock
+          command: pytest test_assignment.py::test4_new_clock
           timeout: 2
           max-score: 1
 
-      - name: Ex 4 - HasPassed
-        id: ex4_has_passed
+      - name: Ex 4 - SetTime
+        id: ex4_set_time
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 4 - HasPassed
-          command: pytest test_assignment.py::test4_has_passed
+          test-name: Ex 4 - SetTime
+          command: pytest test_assignment.py::test4_set_time
           timeout: 2
           max-score: 1
 
-      - name: Ex 4 - Grade
-        id: ex4_grade
+      - name: Ex 4 - SetTime invalid
+        id: ex4_set_time_invalid
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 4 - Grade
-          command: pytest test_assignment.py::test4_grade
+          test-name: Ex 4 - SetTime invalid
+          command: pytest test_assignment.py::test4_set_time_invalid
           timeout: 2
           max-score: 1
 
-      - name: Ex 4 - Report
-        id: ex4_report
+      - name: Ex 4 - AddMinute
+        id: ex4_add_minute
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 4 - Report
-          command: pytest test_assignment.py::test4_report
-          timeout: 2
-          max-score: 1
-
-      - name: Ex 5 - New account
-        id: ex5_new_account
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: Ex 5 - New account
-          command: pytest test_assignment.py::test5_new_account
-          timeout: 2
-          max-score: 1
-
-      - name: Ex 5 - Deposit
-        id: ex5_deposit
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: Ex 5 - Deposit
-          command: pytest test_assignment.py::test5_deposit
-          timeout: 2
-          max-score: 1
-
-      - name: Ex 5 - Withdraw
-        id: ex5_withdraw
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: Ex 5 - Withdraw
-          command: pytest test_assignment.py::test5_withdraw
-          timeout: 2
-          max-score: 1
-
-      - name: Ex 5 - Accounts are separate
-        id: ex5_accounts_are_separate
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: Ex 5 - Accounts are separate
-          command: pytest test_assignment.py::test5_accounts_are_separate
+          test-name: Ex 4 - AddMinute
+          command: pytest test_assignment.py::test4_add_minute
           timeout: 2
           max-score: 1
 
       - name: Autograding Reporter
         uses: classroom-resources/autograding-grading-reporter@v1
         env:
-          EX1_PET_ATTRIBUTES_RESULTS: "${{ steps.ex1_pet_attributes.outputs.result }}"
-          EX1_TWO_PETS_RESULTS: "${{ steps.ex1_two_pets.outputs.result }}"
-          EX2_RECTANGLE_ATTRIBUTES_RESULTS: "${{ steps.ex2_rectangle_attributes.outputs.result }}"
-          EX2_AREA_RESULTS: "${{ steps.ex2_area.outputs.result }}"
-          EX2_PERIMETER_RESULTS: "${{ steps.ex2_perimeter.outputs.result }}"
-          EX3_COUNTER_STARTS_AT_ZERO_RESULTS: "${{ steps.ex3_counter_starts_at_zero.outputs.result }}"
-          EX3_INCREASE_RESULTS: "${{ steps.ex3_increase.outputs.result }}"
-          EX3_DECREASE_AND_RESET_RESULTS: "${{ steps.ex3_decrease_and_reset.outputs.result }}"
-          EX3_COUNTERS_ARE_SEPARATE_RESULTS: "${{ steps.ex3_counters_are_separate.outputs.result }}"
-          EX4_STUDENT_ATTRIBUTES_RESULTS: "${{ steps.ex4_student_attributes.outputs.result }}"
-          EX4_HAS_PASSED_RESULTS: "${{ steps.ex4_has_passed.outputs.result }}"
-          EX4_GRADE_RESULTS: "${{ steps.ex4_grade.outputs.result }}"
-          EX4_REPORT_RESULTS: "${{ steps.ex4_report.outputs.result }}"
-          EX5_NEW_ACCOUNT_RESULTS: "${{ steps.ex5_new_account.outputs.result }}"
-          EX5_DEPOSIT_RESULTS: "${{ steps.ex5_deposit.outputs.result }}"
-          EX5_WITHDRAW_RESULTS: "${{ steps.ex5_withdraw.outputs.result }}"
-          EX5_ACCOUNTS_ARE_SEPARATE_RESULTS: "${{ steps.ex5_accounts_are_separate.outputs.result }}"
+          EX1_PLAYER_GETTERS_RESULTS: "${{ steps.ex1_player_getters.outputs.result }}"
+          EX1_ADD_POINTS_RESULTS: "${{ steps.ex1_add_points.outputs.result }}"
+          EX1_ATTRIBUTES_ARE_PRIVATE_RESULTS: "${{ steps.ex1_attributes_are_private.outputs.result }}"
+          EX2_PRODUCT_GETTERS_RESULTS: "${{ steps.ex2_product_getters.outputs.result }}"
+          EX2_SET_PRICE_RESULTS: "${{ steps.ex2_set_price.outputs.result }}"
+          EX2_SET_STOCK_RESULTS: "${{ steps.ex2_set_stock.outputs.result }}"
+          EX3_USERNAME_AND_CHECK_RESULTS: "${{ steps.ex3_username_and_check.outputs.result }}"
+          EX3_PASSWORD_IS_HIDDEN_RESULTS: "${{ steps.ex3_password_is_hidden.outputs.result }}"
+          EX3_SET_PASSWORD_RESULTS: "${{ steps.ex3_set_password.outputs.result }}"
+          EX4_NEW_CLOCK_RESULTS: "${{ steps.ex4_new_clock.outputs.result }}"
+          EX4_SET_TIME_RESULTS: "${{ steps.ex4_set_time.outputs.result }}"
+          EX4_SET_TIME_INVALID_RESULTS: "${{ steps.ex4_set_time_invalid.outputs.result }}"
+          EX4_ADD_MINUTE_RESULTS: "${{ steps.ex4_add_minute.outputs.result }}"
         with:
-          runners: ex1_pet_attributes,ex1_two_pets,ex2_rectangle_attributes,ex2_area,ex2_perimeter,ex3_counter_starts_at_zero,ex3_increase,ex3_decrease_and_reset,ex3_counters_are_separate,ex4_student_attributes,ex4_has_passed,ex4_grade,ex4_report,ex5_new_account,ex5_deposit,ex5_withdraw,ex5_accounts_are_separate
+          runners: ex1_player_getters,ex1_add_points,ex1_attributes_are_private,ex2_product_getters,ex2_set_price,ex2_set_stock,ex3_username_and_check,ex3_password_is_hidden,ex3_set_password,ex4_new_clock,ex4_set_time,ex4_set_time_invalid,ex4_add_minute
