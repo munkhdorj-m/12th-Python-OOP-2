@@ -5,16 +5,17 @@ import pytest
 HINTS = [
     ["object has no attribute",
      "Your object is missing an attribute or a method.\n"
-     "  - In __init__, store each value using self, e.g.  self.Name = pName\n"
-     "  - Is the attribute or method name spelt exactly as in the README?"],
+     "  - In __init__, store each value as a PRIVATE attribute, e.g.  self.__Name = pName\n"
+     "  - Inside the class, always use the same name with two underscores:  self.__Name\n"
+     "  - Is the method name spelt exactly as in the README?"],
 
     ["positional argument",
      "A method has the wrong number of parameters.\n"
-     "Every method needs  self  as its FIRST parameter:  def Area(self):"],
+     "Every method needs  self  as its FIRST parameter:  def GetName(self):"],
 
     ["can only concatenate str",
      "You tried to join a string and a number with +.\n"
-     "Change the number into a string first:  str(self.Score)"],
+     "Change the number into a string first:  str(self.__Hours)"],
 
     ["'NoneType' object",
      "Something is None (nothing). A method probably forgot to 'return'\n"
