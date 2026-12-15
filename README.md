@@ -1,43 +1,44 @@
-# OOP 1 – Constructors and Methods
+# OOP 2 – Encapsulation
 
-Read the OOP lecture (sections 1–3: classes, objects, the constructor, methods) before you start.
-https://drive.google.com/file/d/1Dfu8jYSOsRFwReeNXO6nA0ffTYqtH2BT/view?usp=sharing
-
-**Rules for this assignment**
+Read the OOP lecture (sections 4–5: encapsulation, getters and setters) before you start.
 
 - Each exercise is a **separate class**. Write it under its `# Exercise` comment.
-- Store every attribute with `self`, e.g. `self.Name = pName`
-- In this first set, attributes are **public** (`self.Name`). We will make them
-  private later, when we learn encapsulation.
-- Every method has `self` as its **first** parameter.
-- Methods **return** their answer — do not print.
+- **All attributes must be private**: `self.__Name`, not `self.Name`. The tests check this.
+- Write the data type of each attribute as a comment, like Paper 4 asks:
+  `self.__Score = 0   # INTEGER`
 
 ## Exercise 1
 
 **Problem:**
 
-Write the **constructor** for the class `Pet`.
+Write the class `Player`.
 
-`__init__(self, pName, pAnimal, pAge)`
+    ┌──────────────────────────────────────────────────────────────────┐
+    │                             Player                               │
+    ├──────────────────────────────────────────────────────────────────┤
+    │  Name  : STRING         the player's name                        │
+    │  Score : INTEGER        the player's score                       │
+    ├──────────────────────────────────────────────────────────────────┤
+    │  Constructor()          takes the name as a parameter;           │
+    │                         initialises Score to 0                   │
+    │  GetName()              returns Name                             │
+    │  GetScore()             returns Score                            │
+    │  AddPoints()            takes an integer parameter and adds it   │
+    │                         to Score                                 │
+    └──────────────────────────────────────────────────────────────────┘
 
-Store the three parameters in these attributes:
-
-| Attribute | Data type | Example |
-|---|---|---|
-| `Name` | STRING | `"Rex"` |
-| `Animal` | STRING | `"dog"` |
-| `Age` | INTEGER | `3` |
+Constructor: `__init__(self, pName)`. Method: `AddPoints(self, pPoints)`.
 
 **Example:**
 
     Input:
-      MyPet = Pet("Rex", "dog", 3)
-      print(MyPet.Name)
-      print(MyPet.Age)
+      P = Player("Anu")
+      P.AddPoints(10)
+      P.AddPoints(5)
+      print(P.GetName(), P.GetScore())
 
     Output:
-      Rex
-      3
+      Anu 15
 
 ---
 
@@ -45,30 +46,47 @@ Store the three parameters in these attributes:
 
 **Problem:**
 
-Write the class `Rectangle`.
+Write the class `Product`. The setters **check** the new value before storing it.
 
-`__init__(self, pWidth, pHeight)`
+    ┌──────────────────────────────────────────────────────────────────┐
+    │                            Product                               │
+    ├──────────────────────────────────────────────────────────────────┤
+    │  Name  : STRING         the name of the product                  │
+    │  Price : REAL           the price                                │
+    │  Stock : INTEGER        how many are in the shop                 │
+    ├──────────────────────────────────────────────────────────────────┤
+    │  Constructor()          initialises all 3 attributes to its      │
+    │                         parameter values                         │
+    │  GetName()              returns Name                             │
+    │  GetPrice()             returns Price                            │
+    │  GetStock()             returns Stock                            │
+    │  SetPrice()             takes a price as a parameter. If it is   │
+    │                         MORE THAN 0, stores it and returns TRUE. │
+    │                         Otherwise returns FALSE                  │
+    │  SetStock()             takes a stock as a parameter. If it is   │
+    │                         0 OR MORE, stores it and returns TRUE.   │
+    │                         Otherwise returns FALSE                  │
+    └──────────────────────────────────────────────────────────────────┘
 
-- Store the parameters in the attributes `Width` and `Height`
+Constructor: `__init__(self, pName, pPrice, pStock)`.
+Setters: `SetPrice(self, pPrice)`, `SetStock(self, pStock)`.
 
-`Area()`
-
-- Return the area: width × height
-
-`Perimeter()`
-
-- Return the perimeter: 2 × (width + height)
+When a setter returns `FALSE`, the attribute **does not change**.
 
 **Example:**
 
     Input:
-      R = Rectangle(4, 3)
-      print(R.Area())
-      print(R.Perimeter())
+      Pen = Product("Pen", 1.5, 40)
+      print(Pen.SetPrice(-3))
+      print(Pen.SetPrice(2.25))
+      print(Pen.SetStock(0))
+      print(Pen.GetPrice(), Pen.GetStock())
 
     Output:
-      12
-      14
+      False
+      True
+      True
+      2.25 0
 
 ---
 
@@ -76,43 +94,49 @@ Write the class `Rectangle`.
 
 **Problem:**
 
-Write the class `Counter`. Its methods **change** the attribute — they do not return anything.
+Write the class `User`. The password must stay **hidden** — there is **no getter** for it.
 
-`__init__(self)`
+    ┌──────────────────────────────────────────────────────────────────┐
+    │                              User                                │
+    ├──────────────────────────────────────────────────────────────────┤
+    │  Username : STRING      the user's login name                    │
+    │  Password : STRING      the user's password                      │
+    ├──────────────────────────────────────────────────────────────────┤
+    │  Constructor()          initialises both attributes to its       │
+    │                         parameter values                         │
+    │  GetUsername()          returns Username                         │
+    │  CheckPassword()        takes a password as a parameter.         │
+    │                         Returns TRUE if it matches Password,     │
+    │                         otherwise FALSE                          │
+    │  SetPassword()          takes the old password and a new        │
+    │                         password as parameters. Changes Password │
+    │                         and returns TRUE only if:                │
+    │                           - the old password is correct, and     │
+    │                           - the new password has 8 or more       │
+    │                             characters.                          │
+    │                         Otherwise returns FALSE                  │
+    └──────────────────────────────────────────────────────────────────┘
 
-- No parameters (only `self`). Set the attribute `Count` to `0`
+Constructor: `__init__(self, pUsername, pPassword)`.
+Methods: `CheckPassword(self, pAttempt)`, `SetPassword(self, pOldPassword, pNewPassword)`.
 
-`Increase()`
-
-- Add 1 to `Count`
-
-`Decrease()`
-
-- Take 1 away from `Count` — but `Count` must never go below `0`
-
-`Reset()`
-
-- Set `Count` back to `0`
+Do **not** write a `GetPassword()` method. Other code can **check** a password,
+but it can never **read** it. This is encapsulation.
 
 **Example:**
 
     Input:
-      Clicks = Counter()
-      Clicks.Increase()
-      Clicks.Increase()
-      Clicks.Increase()
-      Clicks.Decrease()
-      print(Clicks.Count)
-      Clicks.Reset()
-      Clicks.Decrease()
-      print(Clicks.Count)
+      U = User("anu07", "secret123")
+      print(U.CheckPassword("hello"))
+      print(U.SetPassword("secret123", "short"))
+      print(U.SetPassword("secret123", "newpass99"))
+      print(U.CheckPassword("newpass99"))
 
     Output:
-      2
-      0
-
-*Hint:* inside a method, always use `self.Count`. Writing just `Count = Count + 1`
-makes a new local variable, and the object does not change.
+      False
+      False
+      True
+      True
 
 ---
 
@@ -120,82 +144,50 @@ makes a new local variable, and the object does not change.
 
 **Problem:**
 
-Write the class `Student`.
+Write the class `Clock`. It stores a time of day.
 
-`__init__(self, pName, pScore)`
+    ┌──────────────────────────────────────────────────────────────────┐
+    │                             Clock                                │
+    ├──────────────────────────────────────────────────────────────────┤
+    │  Hours   : INTEGER      0 to 23                                  │
+    │  Minutes : INTEGER      0 to 59                                  │
+    ├──────────────────────────────────────────────────────────────────┤
+    │  Constructor()          no parameters; initialises Hours and     │
+    │                         Minutes to 0                             │
+    │  SetTime()              takes hours and minutes as parameters.   │
+    │                         If BOTH are valid, stores them and       │
+    │                         returns TRUE. Otherwise changes nothing  │
+    │                         and returns FALSE                        │
+    │  GetTime()              returns the time as a string "HH:MM",    │
+    │                         always with 2 digits each, e.g. "09:05"  │
+    │  AddMinute()            adds 1 minute to the time                │
+    └──────────────────────────────────────────────────────────────────┘
 
-- Store the parameters in the attributes `Name` and `Score`
+Constructor: `__init__(self)`. Setter: `SetTime(self, pHours, pMinutes)`.
 
-`HasPassed()`
+`AddMinute()` must work like a real clock:
 
-- Return `True` if `Score` is 50 or more, otherwise `False`
+- `09:59` → `10:00`
+- `23:59` → `00:00`
 
-`Grade()`
-
-- Return the grade for `Score`:
-
-| Score | Grade |
-|---|---|
-| 80 – 100 | `"A"` |
-| 60 – 79 | `"B"` |
-| 40 – 59 | `"C"` |
-| 0 – 39 | `"U"` |
-
-`Report()`
-
-- Return a string in the format: `<Name> scored <Score> (<Grade>)`
-- A method can call another method of the same object: `self.Grade()`
-
-**Example:**
-
-    Input:
-      S = Student("Anu", 85)
-      print(S.HasPassed())
-      print(S.Grade())
-      print(S.Report())
-
-    Output:
-      True
-      A
-      Anu scored 85 (A)
-
----
-
-## Exercise 5
-
-**Problem:**
-
-Write the class `BankAccount`.
-
-`__init__(self, pOwner)`
-
-- Store the parameter in the attribute `Owner`
-- Set the attribute `Balance` to `0` — every new account starts empty
-
-`Deposit(pAmount)`
-
-- If `pAmount` is more than 0: add it to `Balance` and return `True`
-- Otherwise: change nothing and return `False`
-
-`Withdraw(pAmount)`
-
-- If `pAmount` is more than 0 **and** there is enough money in `Balance`:
-  take it away from `Balance` and return `True`
-- Otherwise: change nothing and return `False`
+*Hint:* if `self.__Hours` is less than 10, put `"0"` in front of it.
 
 **Example:**
 
     Input:
-      Account = BankAccount("Anu")
-      print(Account.Deposit(100))
-      print(Account.Withdraw(30))
-      print(Account.Withdraw(500))
-      print(Account.Balance)
+      C = Clock()
+      print(C.GetTime())
+      print(C.SetTime(24, 0))
+      print(C.SetTime(9, 59))
+      C.AddMinute()
+      print(C.GetTime())
 
     Output:
-      True
-      True
+      00:00
       False
-      70
+      True
+      10:00
 
----
+
+Each test is worth 1 point. If a test fails, read the **HINT** box under the
+error — it usually tells you exactly what is wrong.
